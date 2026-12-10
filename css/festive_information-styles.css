@@ -1,0 +1,127 @@
+:root {
+    --crema: #F4E9D9;
+    --azulclaro: #2EBAE2;
+    --azuloscuro: #1E5E79;
+    --tinta: #1B1420;
+    --blanco: #ffffff;
+    --gris-texto: #9aa1ad;
+
+    --baskerville: "Baskervville", serif;
+    --futura: futura-pt, "Avenir Next", Arial, sans-serif;
+
+    --espacio: 1.5rem;
+    --radio: 12px;
+    --radio-pastilla: 50px;
+    --ancho-max: 860px;
+    --transicion: 0.25s ease;
+    --alto-cabecera: 4rem;
+    --sombra: 0 0.6rem 1.85rem rgba(27, 20, 32, 0.15);
+}
+
+/* DETALLES GENERALES */
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--tinta);
+    font-family: var(--futura);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    padding: 2rem 1rem 4.5rem;
+}
+
+.section-title {
+    font-family: var(--baskerville);
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.btn  {
+    font-family: var(--futura);
+    font-size: 1.05rem;
+    font-weight: 500;
+    border: 0;
+    border-radius: var(--radio-pastilla);
+    padding: 0.6rem 1.6rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-sky {
+    background: var(--azulclaro);
+    color: var(--tinta);
+}
+
+.btn-light {
+    background: var(--crema);
+    color: var(--azuloscuro);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--azuloscuro);
+    border: 2px solid var(--azuloscuro);
+}
+
+.btn-big {
+    font-family: var(--baskerville);
+    font-weight: 600;
+    font-size: 1.6rem;
+    padding: 0.9rem 2.5rem;
+    color: var(--tinta);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+/* FEATHER ICONS */
+.feather {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
