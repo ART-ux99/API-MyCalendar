@@ -238,6 +238,54 @@ select:focus-visible {
     flex-direction: row;
     gap: 0.5rem;
 }
+/* FILTERS */
+.season-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.pill{
+        background-color: var(--azuloscuro);
+    color: var(--crema);
+    font-family: var(--futura);
+    font-size: clamp(1rem, 2.2vw + 0.3rem, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 0.5rem 2rem;
+    border-radius: var(--radio);
+    border: none;
+}
+.region-select{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 2rem;
+}
+#region-filter{
+    background-color: var(--azuloscuro);
+    color: var(--crema);
+    font-family: var(--futura);
+    font-size: clamp(1rem, 2.2vw + 0.3rem, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 0.5rem 2rem;
+    border-radius: var(--radio);
+    border: none;
+}
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0.8rem 3.5rem 0.8rem 1.5rem;   
+    color: var(--crema);
+    border: none;
+    border-radius: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23F4E9D9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.25rem center;   
+    background-size: 1.2rem;
+}
 /* FOOTER */
 footer {
     background-color: var(--azuloscuro);
@@ -274,4 +322,39 @@ footer a{
     text-decoration: none;
     font-family: var(--futura);
     font-size: 2rem;
+}
+/*media queries*/
+@media (max-width: 768px) {
+    .menu {
+        display: flex;
+        position: static;
+        box-shadow: none;
+        padding: 0;
+        gap: 1.5rem;
+    }
+    .menu a {
+        border-bottom: none;
+        padding: 0.5rem 0;
+    }
+    .menu-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 460px) {
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-direction: column;
+}
+}
+@media (max-width: 470px) {
+  .season-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 2fr));
+  }
 }
