@@ -304,3 +304,45 @@ select:focus-visible {
     min-height: 1.5rem;
     text-align: center;
 }
+
+/* FOOTER */
+footer {
+    background-color: var(--azuloscuro);
+    padding: 1rem var(--espacio);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+footer h1 {
+    color: var(--crema);
+    font-family: var(--baskerville);
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1.1;
+    text-align: center;
+}
+
+footer p {
+    color: var(--crema);
+    font-family: var(--baskerville);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 2rem;
+}
+
+footer a {
+    color: var(--crema);
+    text-decoration: none;
+    font-family: var(--futura);
+    font-size: 1.2rem;
+}
