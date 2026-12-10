@@ -1,19 +1,24 @@
-/* ---------- Variables ---------- */
 :root {
     --crema: #F4E9D9;
     --azulclaro: #2EBAE2;
     --azuloscuro: #1E5E79;
     --tinta: #1B1420;
+    --blanco: #ffffff;
+    --gris-texto: #9aa1ad;
+
     --baskerville: "Baskervville", serif;
-    --futura: futura-pt, sans-serif;
+    --futura: futura-pt, "Avenir Next", Arial, sans-serif;
 
     --espacio: 1.5rem;
     --radio: 12px;
+    --radio-pastilla: 50px;
     --ancho-max: 860px;
     --transicion: 0.25s ease;
+    --alto-cabecera: 4rem;
+    --sombra: 0 0.6rem 1.85rem rgba(27, 20, 32, 0.15);
 }
 
-/* ---------- Reset básico ---------- */
+/* BASE DOCUMENTO */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -24,142 +29,284 @@ html {
     scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
 body {
-    background-color: var(--crema);
-    color: var(--tinta);
-    font-family: var(--baskerville);
-    line-height: 1.6;
+  margin: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: var(--futura);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-a {
-    color: inherit;
+body.no-scroll { 
+  overflow: hidden; 
 }
 
-/* ---------- Cabecera y menú (móvil) ---------- */
+img { 
+  max-width: 100%; 
+  display: block; 
+}
+
+a { 
+  color: inherit; 
+}
+
+h1, h2, h3 { 
+  margin: 0; 
+  font-weight: 400; 
+  line-height: 1.15; 
+}
+
+main { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 3.5rem; 
+  padding: 2rem 1rem 4.5rem; 
+}
+
+.section-title {
+  font-family: var(--baskerville);
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.btn {
+  font-family: var(--futura);
+  font-size: 1.05rem;
+  font-weight: 500;
+  border: 0;
+  border-radius: var(--radio-pastilla);
+  padding: 0.6rem 1.6rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.btn:hover { 
+  transform: translateY(-2px); 
+}
+
+.btn-sky { 
+  background: var(--azulclaro); 
+  color: var(--tinta); 
+}
+
+.btn-light { 
+  background: var(--crema); 
+  color: var(--azuloscuro); 
+}
+
+.btn-outline { 
+  background: transparent; 
+  color: var(--azuloscuro); 
+  border: 2px solid var(--azuloscuro); 
+}
+
+.btn-big { 
+  font-family: var(--baskerville); 
+  font-weight: 600; 
+  font-size: 1.6rem; 
+  padding: 0.9rem 2.5rem; 
+  color: var(--tinta); 
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible { 
+  outline: 3px solid var(--tinta); 
+  outline-offset: 3px; 
+}
+
+/* FEATHER ICONS */
+.feather { 
+  width: 26px; 
+  height: 26px; 
+  display: block; 
+}
+
+/* HEADER Y MENÃš */
 .cabecera {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background-color: var(--azuloscuro);
-    color: var(--crema);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--azulclaro);
 }
 
 .cabecera__barra {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem var(--espacio);
+  height: var(--alto-cabecera);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
 }
 
 .logo {
-    font-size: 1.4rem;
-    font-weight: 700;
-    text-decoration: none;
+  font-family: var(--baskerville);
+  font-size: 1.5rem;
+  text-decoration: none;
 }
 
-/* Botón hamburguesa */
 .menu-btn {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 0.5rem;
-    background: none;
-    border: none;
-    cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.menu-btn span {
-    display: block;
-    width: 26px;
-    height: 3px;
-    background-color: var(--crema);
-    border-radius: 2px;
-    transition: transform var(--transicion), opacity var(--transicion);
+.menu-btn span { 
+  display: block; 
+  width: 26px; 
+  height: 3px; 
+  border-radius: 2px; 
+  background: var(--tinta); 
+  transition: transform 0.25s, opacity 0.25s; 
 }
 
-.menu-btn.abierto span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
+
+.menu-btn.abierto span:nth-child(1) { 
+  transform: translateY(0.5rem) rotate(45deg); 
 }
 
-.menu-btn.abierto span:nth-child(2) {
-    opacity: 0;
+.menu-btn.abierto span:nth-child(2) { 
+  opacity: 0; 
 }
 
-.menu-btn.abierto span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
+.menu-btn.abierto span:nth-child(3) { 
+  transform: translateY(-0.5rem) rotate(-45deg); 
 }
 
 .menu {
-    display: none;
-    padding: 0 var(--espacio) 1rem;
+  display: none;
+  position: absolute;
+  top: var(--alto-cabecera);
+  left: 0;
+  right: 0;
+  background: var(--azulclaro);
+  box-shadow: var(--sombra);
+  padding: 0.25rem 1rem 1rem;
 }
-
 .menu a {
-    display: block;
-    padding: 0.8rem 0;
-    font-weight: 700;
-    text-decoration: none;
-    border-top: 1px solid rgba(244, 233, 217, 0.2);
+  display: block;
+  padding: 0.8rem 0;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+}
+.menu a:hover { 
+  text-decoration: underline; 
+  text-underline-offset: 4px; 
 }
 
-.menu a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.search-btn {
+  background: none;
+  border: 0;
+  padding: 0.75rem 0 0;
+  cursor: pointer;
+  color: var(--tinta);
 }
 
-/* Foco visible para teclado */
-.menu a:focus-visible,
-.menu-btn:focus-visible,
-.logo:focus-visible,
-.acordeon__titulo:focus-visible {
-    outline: 3px solid var(--crema);
-    outline-offset: -3px;
-}
-/* ---------- selección país ---------- */
-.pais {
-    font-family: var(--baskerville);
-    font-weight: 400;
-    font-size: clamp(2rem, 6vw, 3rem);
-    line-height: 1.1;
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-.region-name {
-    font-family: var(--baskerville);
-    font-weight: 400;
-    line-height: 1.1;
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-.bandera {
-    display: block;
-    margin: 0 auto 1rem;
-    width: clamp(4rem, 12vw, 6rem);
-    height: auto;
-}
-.bandera__region {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 3rem;
-}
-.bandera__pais {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    margin-bottom: 3rem;
+/* MODAL BUSCADOR */
+.modal.search-modal { 
+  background: var(--azuloscuro); 
+  color: var(--crema); 
+  padding: 0 1rem; 
 }
 
-/* ---------- footer ---------- */
+.search-modal .modal-close { 
+  color: var(--crema); 
+  top: 1rem; 
+  right: 1rem; 
+}
+
+.search-inner { 
+  max-width: 760px; 
+  margin: 0 auto; 
+  padding: 6rem 0 2.5rem; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 0.75rem; 
+}
+
+.search-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 3px solid var(--crema);
+  border-radius: var(--radio-pastilla);
+  padding: 0.5rem 1.25rem;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--crema);
+  font-family: var(--futura);
+  font-size: 1.25rem;
+}
+
+.search-box input::placeholder { 
+  color: var(--crema); 
+  opacity: 0.85; 
+}
+
+.search-box input:focus { 
+  outline: none; 
+}
+
+.search-box:focus-within { 
+  box-shadow: 0 0 0 3px var(--azulclaro); 
+}
+
+.country-list { 
+  list-style: none; 
+  margin: 0; 
+  padding: 0; 
+  width: 92%; 
+}
+
+.country-list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--crema);
+  color: var(--crema);
+  font-family: var(--futura);
+  font-size: 1.3rem;
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  cursor: pointer;
+}
+
+.country-list button:hover { 
+  background: rgba(243, 232, 216, 0.1); 
+}
+
+.country-list img { 
+  width: 2rem; 
+  height: auto; 
+  border-radius: 3px; }
+
+.search-message { 
+  margin: 0; 
+  min-height: 1.5em; 
+  text-align: center; 
+}
+
+/* FOOTER */
 footer {
     background-color: var(--azuloscuro);
     padding: 1rem var(--espacio);
@@ -195,48 +342,4 @@ footer a{
     text-decoration: none;
     font-family: var(--futura);
     font-size: 2rem;
-}
-/* ---------- busqueda ---------- */
-.busqueda{
-    background-color: var(--azuloscuro);
-}
-/* ---------- media queries ---------- */
-@media (min-width: 768px) {
-    .cabecera {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 var(--espacio);
-    }
-
-    .cabecera__barra {
-        padding: 1rem 0;
-    }
-
-    .menu-btn {
-        display: none;
-    }
-
-    .menu {
-        display: flex !important;
-        gap: 1.5rem;
-        padding: 0;
-    }
-
-    .menu a {
-        padding: 0;
-        border-top: none;
-    }
-}
-
-@media (max-width: 464px) {
-.footer-links{
-    flex-direction: column;
-}
-    
-}
-@media (max-width: 360px) {
-    footer h1{
-        font-size: 2rem;
-    }
 }
