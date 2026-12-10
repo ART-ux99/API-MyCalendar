@@ -35,7 +35,34 @@
 
         </nav>
     </header>
-
+    <!-- HEADER PAÍS ELEGIDO -->
+    <section class="current-country" data-aos="fade-up">
+      <p>Showing holidays for</p>
+      <h1 class="country-title">
+        <img class="country-flag" id="country-flag" src="https://flagcdn.com/w80/es.png" alt="">
+        <span id="country-name">Spain</span>
+        <span class="year" id="year-label">2026</span>
+      </h1>
+      <button class="btn btn-outline" type="button" id="change-country">Change country</button>
+    </section>
+        <!-- FILTROS -->
+    <section class="filters" id="filters" data-aos="fade-up">
+      <h2 class="section-title">Filter by:</h2>
+      <div class="season-buttons" role="group" aria-label="Filter by season">
+        <button class="pill" type="button" data-season="winter" aria-pressed="false">winter</button>
+        <button class="pill" type="button" data-season="spring" aria-pressed="false">spring</button>
+        <button class="pill" type="button" data-season="summer" aria-pressed="false">summer</button>
+        <button class="pill" type="button" data-season="fall" aria-pressed="false">fall</button>
+      </div>
+      <label class="region-select">
+        <span class="visually-hidden">Regions</span>
+        <select id="region-filter">
+          <option value="all">Regions: all</option>
+          <option value="national">National only</option>
+          <option value="regional">Regional only</option>
+        </select>
+      </label>
+    </section>
     <!--footer-->
     <footer>
         <h1>MyCalendar</h1>
