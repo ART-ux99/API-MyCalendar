@@ -346,3 +346,40 @@ footer a {
     font-family: var(--futura);
     font-size: 1.2rem;
 }
+/* MEDIA QUERIES */
+
+@media (min-width: 768px) {
+  .cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+  }
+
+  .cabecera__barra {
+    padding: 0;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .menu {
+    display: flex !important;
+    position: static;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .menu a {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .search-btn {
+    padding: 0;
+  }
+}
