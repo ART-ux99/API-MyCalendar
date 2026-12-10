@@ -125,3 +125,88 @@ select:focus-visible {
     height: 26px;
     display: block;
 }
+/* HEADER Y MENU */
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--azulclaro);
+}
+
+.cabecera__barra {
+    height: var(--alto-cabecera);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+
+.logo {
+    font-family: var(--baskerville);
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.menu-btn {
+    background: none;
+    border: 0;
+    padding: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-btn span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--tinta);
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.menu-btn.abierto span:nth-child(1) {
+    transform: translateY(0.5rem) rotate(45deg);
+}
+
+.menu-btn.abierto span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.abierto span:nth-child(3) {
+    transform: translateY(-0.5rem) rotate(-45deg);
+}
+
+.menu {
+    display: none;
+    position: absolute;
+    top: var(--alto-cabecera);
+    left: 0;
+    right: 0;
+    background: var(--azulclaro);
+    box-shadow: var(--sombra);
+    padding: 0.25rem 1rem 1rem;
+}
+
+.menu a {
+    display: block; 
+    padding: 0.8rem 0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+.menu a :hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.search-btn {
+    background: none;
+    border: 0;
+    padding: 0.75rem 0 0;
+    cursor: pointer;
+    color: var(--tinta);
+}
