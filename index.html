@@ -1,40 +1,42 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyCalendar</title>
-
-    <!-- Fuentes: Baskervville (Google Fonts) y Futura PT (Adobe Fonts) -->
-    <script src="https://unpkg.com/feather-icons"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://use.typekit.net/wly5jtn.css">
-    <link rel="stylesheet" href="css/home.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyCalendar · Public holidays around the world</title>
+  <meta name="description" content="Explore the public holidays of any country, month by month.">
+  <!-- TIPOGRAFIAS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="https://use.typekit.net/wly5jtn.css">
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <!-- CSS PROPIO -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <!-- ============ CABECERA CON MENÚ RESPONSIVE ============ -->
-    <header class="cabecera">
-        <div class="cabecera__barra">
-            <a href="#calendario" class="logo">Mycalendar<span></span></a>
-            <!-- boton  hamburguesa -->
-            <button type="button" class="menu-btn" aria-label="Abrir menú">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+  <!-- MENU RESPONSIVE -->
+  <header class="cabecera">
+    <div class="cabecera__barra">
+      <a href="#calendario" class="logo">Mycalendar<span></span></a>
+      <button type="button" class="menu-btn" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
 
-        <!-- En móvil está oculto hasta pulsar el botón -->
-        <nav class="menu">
-            <a href="#fun-facts">Fun Facts</a>
-            <a href="#filters">Filters</a>
-            <a href="festive-information.html">Festive information</a>
-            <a href="busqueda.html"><i data-feather="search"></i></a>
+    <nav class="menu">
+      <a href="#fun-facts">Fun Facts</a>
+      <a href="#filters">Filters</a>
+      <a href="festive-information.html">Festive information</a>
+      <!-- BUSCADOR -->
+      <button type="button" class="search-btn" aria-label="Search for a country"><i data-feather="search"></i></button>
+    </nav>
+  </header>
 
-        </nav>
-    </header>
+  <main>
     <!-- HEADER PAÍS ELEGIDO -->
     <section class="current-country" data-aos="fade-up">
       <p>Showing holidays for</p>
@@ -45,7 +47,8 @@
       </h1>
       <button class="btn btn-outline" type="button" id="change-country">Change country</button>
     </section>
-        <!-- FILTROS -->
+
+    <!-- FILTROS -->
     <section class="filters" id="filters" data-aos="fade-up">
       <h2 class="section-title">Filter by:</h2>
       <div class="season-buttons" role="group" aria-label="Filter by season">
@@ -63,37 +66,97 @@
         </select>
       </label>
     </section>
-    <!--footer-->
-    <footer>
-        <h1>MyCalendar</h1>
-        <div class="footer-links">
-            <div class="footer-item">
-                <a href="#fun-facts">Fun Facts</a>
-                <p>FAQs</p>
-            </div>
-            <div class="footer-item">
-                <a href="#filters">Filters</a>
-                <p>Seasons</p>
-                <p>Regional/non regional</p>
-            </div>
-            <div class="footer-item">
-                <a href="festive-information.html">Festive information</a>
-                <p>How many days left</p>
-                <p>Discover more</p>
-            </div>
-            <div class="footer-item">
-                <a href="privacy.html">Privacy Policy</a>
-                <p>Cookie Policy</p>
-            </div>
+    
+
+    <!-- ESTRUCTURA CALENDARIO -->
+    <section class="calendar-section" id="calendario">
+      <h2 class="section-title" data-aos="fade-up">Calendar</h2>
+      <div class="months" id="months"></div>
+    </section>
+
+    <!-- MENÚ ACORDEÓN: los datos los va a traer la API -->
+    <section class="acordeon" id="fun-facts">
+      <h2 class="section-title" data-aos="fade-up"><span id="facts-year">2026</span> Fun Facts</h2>
+    </section>
+  </main>
+
+  <!-- MODAL CALENDARIO -->
+  <div class="modal" id="month-modal" role="dialog" aria-modal="true" aria-labelledby="month-title">
+    <div class="modal-box modal-calendar">
+      <button class="modal-close" type="button" aria-label="Close"><i data-feather="x"></i></button>
+      <ul class="legend">
+        <li><span class="dot dot-holiday"></span>Holiday</li>
+        <li><span class="dot dot-bridge"></span>Long weekend</li>
+        <li><span class="dot dot-today"></span>Today</li>
+      </ul>
+      <div class="cal-card">
+        <div class="cal-head">
+          <h3 id="month-title">Month</h3>
+          <div class="cal-arrows">
+            <button type="button" class="cal-prev" aria-label="Previous month"><i data-feather="chevron-left"></i></button>
+            <button type="button" class="cal-next" aria-label="Next month"><i data-feather="chevron-right"></i></button>
+          </div>
         </div>
-                    <p>© 2026 MyCalendar. All rights reserved.</p>
-    </footer>
-    <!-- enlaces -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="js/menu.js"></script>
-    <script src="js/acordeon.js"></script>  
-        <script>
-      feather.replace();
-    </script>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <ul class="month-holidays" id="month-holidays"></ul>
+    </div>
+  </div>
+
+  <!-- MODAL BUSCADOR -->
+  <div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search for a country">
+    <button class="modal-close" type="button" aria-label="Close"><i data-feather="x"></i></button>
+    <div class="search-inner">
+      <label class="search-box">
+        <i data-feather="search"></i>
+        <span class="visually-hidden">Search for your country</span>
+        <input type="search" id="country-search" placeholder="Search for your country" autocomplete="off">
+      </label>
+      <ul class="country-list" id="country-list"></ul>
+      <p class="search-message" id="search-message"></p>
+      <button class="btn btn-light" type="button" id="see-more-countries">See more</button>
+    </div>
+  </div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader" aria-live="polite">
+    <span class="visually-hidden">Loading…</span>
+    <div class="dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h1>MyCalendar</h1>
+    <div class="footer-links">
+      <div class="footer-item">
+        <a href="#fun-facts">Fun Facts</a>
+        <p>FAQs</p>
+      </div>
+      <div class="footer-item">
+        <a href="#filters">Filters</a>
+        <p>Seasons</p>
+        <p>Regional/non regional</p>
+      </div>
+      <div class="footer-item">
+        <a href="festive-information.html">Festive information</a>
+        <p>How many days left</p>
+        <p>Discover more</p>
+      </div>
+      <div class="footer-item">
+        <a href="privacy.html">Privacy Policy</a>
+        <p>Cookie Policy</p>
+      </div>
+    </div>
+    <p>© 2026 MyCalendar. All rights reserved.</p>
+  </footer>
+
+  <!-- JQUERY -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- LIBRERIAS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
+  <!-- SCRIPTS -->
+  <script src="js/script.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
