@@ -361,6 +361,42 @@ select {
   color: var(--azuloscuro); 
   margin: 0.9rem 0 0; 
 }
+/* VENTANA MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(48, 185, 227, 0.65);
+  padding: 5rem 0.75rem 1.5rem;
+  overflow-y: auto;
+}
+
+.modal-box {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--crema);
+  border-radius: 1.5rem;
+  padding: 1.75rem 1.25rem 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  cursor: pointer;
+  color: var(--tinta);
+}
+
+.modal-close .feather { 
+  width: 34px; 
+  height: 34px; 
+}
 /* ACORDEON */
 .acordeon {
     display: flex;
@@ -424,6 +460,149 @@ select {
 
 .acordeon__contenido strong {
     color: var(--crema);
+}
+/* MODAL CALENDARIO */
+.modal-calendar { 
+  max-width: 600px; 
+}
+
+.legend { 
+  list-style: none; 
+  margin: 0 0 1rem; 
+  padding: 0 2.5rem 0 0; 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 0.5rem 1.4rem; 
+  font-size: 1.1rem; 
+}
+
+.legend li { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+}
+
+.dot { 
+  width: 22px; 
+  height: 22px; 
+  border-radius: 50%; 
+  display: inline-block; 
+}
+
+.dot-holiday { 
+  background: var(--azuloscuro); 
+}
+
+.dot-bridge { 
+  background: var(--azulclaro); 
+}
+
+.dot-today { 
+  background: var(--tinta); 
+}
+
+.cal-card { 
+  background: var(--blanco); 
+  border-radius: 1rem; 
+  padding: 1.25rem 0.9rem; 
+  box-shadow: var(--sombra); 
+}
+
+.cal-head { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 1rem; 
+}
+
+.cal-head h3 { 
+  font-family: var(--futura); 
+  font-weight: 600; 
+  font-size: 1.5rem; 
+}
+
+.cal-arrows { 
+  display: flex; 
+  gap: 0.4rem; 
+}
+
+.cal-arrows button { 
+  background: none; 
+  border: 0; 
+  padding: 0.25rem; 
+  cursor: pointer; 
+  color: var(--tinta); 
+}
+
+.cal-grid { 
+  display: grid; 
+  grid-template-columns: repeat(7, 1fr); 
+}
+
+.cal-dow { 
+  text-align: center; 
+  font-weight: 600; 
+  font-size: 0.85rem; 
+  padding-bottom: 0.7rem; 
+}
+
+.cal-day {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gris-texto);
+  margin: 0 -1px -1px 0;
+  font-size: 0.95rem;
+}
+
+.cal-day.other-month { 
+  background: #f4f5f8; 
+  color: var(--gris-texto); 
+}
+
+.cal-day.bridge { 
+  background: var(--azulclaro); 
+  color: var(--tinta); 
+}
+.cal-day.holiday { 
+  background: var(--azuloscuro); 
+  color: var(--blanco); 
+  font-weight: 600; 
+}
+
+.cal-day.today { 
+  background: var(--tinta); 
+  color: var(--blanco); 
+}
+
+.month-holidays { 
+  list-style: none; 
+  margin: 1.2rem 0 0; 
+  padding: 0; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.5rem; 
+}
+
+.month-holidays li { 
+  background: var(--blanco); 
+  border-left: 0.4rem solid var(--azuloscuro); 
+  border-radius: 0.5rem; 
+  padding: 0.5rem 0.75rem; 
+}
+
+.month-holidays li.empty { 
+  border-left-color: var(--gris-texto); 
+  color: var(--azuloscuro); 
+}
+
+.month-holidays b { 
+  display: block; 
+}
+
+.month-holidays span { 
+  font-size: 0.9rem; 
+  color: var(--azuloscuro); 
 }
 
 /* FOOTER */
@@ -513,8 +692,15 @@ footer a{
     justify-content: center;
     gap: 1.5rem;
     flex-direction: column;
+  }
+
+  .legend li { 
+    display: flex; 
+    align-items: center; 
+    gap: 1rem; 
+  }
 }
-}
+
 @media (max-width: 470px) {
   .season-buttons {
     display: flex;
