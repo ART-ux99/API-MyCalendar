@@ -176,3 +176,81 @@ $("#country-list").on("click", "button", function() {
     cerrarModal("#search-modal");
     cargarPagina();
 })
+
+var festivosMundo = [];
+var festivosPais = [];
+var nombrePaises = [];
+
+function tarjeta(festivo, origen, numero) {
+    var dias = "Number of days until it: " + textoDiasQueFaltan(festivo.date);
+    if(diasQueFaltan(festivo.date) === 0) {
+        dias =  '<span class="tag-today">Today!</span>';
+    }
+
+    var pais = "";
+    if (origen === "mundo") {
+        pais = '<p class="country-label">' + nombresPaises [festivo.countryCode] + '</p>';
+    }
+
+    return '<article class="holiday-card">' +  
+        '<img class="flag" src="' + bandera(festivo.countryCode, 160) + '" alt="Flag of ' + festivo.countryCode + '">' + 
+        '<div>' + 
+            '<h3>' + festivo.name + '<span class="date">(' + fechaBonita(festivo.date) + ')</span></h3>' + 
+            pais +
+            '<ul class="info">' + 
+                '<li>' + dias + '</li>' + 
+                '<li>Week of the year: ' + semanaDelAnio(festivo.date) +    '</li>' + 
+            '</ul>' +
+        '</div>' + 
+        '<button type="button" class="btn see-more" data-origen="' + origen +  '" data-numero="' + numero + '">See more</button>' +
+    '</article>';
+}
+
+function cargarMundo() {
+    $("#world-cards").html('<div class="swiper-slide">' + PUNTOS_CARGA + '</div>');
+
+    fetch(API + "/AvailableCountries")
+    .then(function(response) {
+        return response.json();
+    })
+
+    .then(function(data) {
+        for(var i = 0; i < data.length; i++) {
+            nombresPaises[data[i].countryCode] = data[i].name;
+        }
+        return fetch(API + "/NextPublicHolidaysWorldwide");
+    })
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(data) {
+        console.log(data);
+
+        festivosMundo = [];
+        for (var i = 0; i < data.length; i++) {
+            if (diasQueFaltan(data[i].date) >= 0) {
+                festivosMundo.push(data[i]);
+            }
+        }
+
+        if (festivosMundo.length === 0) {
+            $("#world-cards").html('<div class="swiper-slide"><p class="empty-box">No holidays around the world in the next few days.</p></div>');
+            ocultarCarga();
+            return;
+        }
+
+        $("#world-cards").empty();
+        for (var j = 0; j < festivosMundo.length; j++) {
+            $("#world-cards").append('<div class="swiper-slide">' + tarjeta (festivosMundo[j], "mundo", j) + '</div>');
+        }
+
+        iniciarSwiper();
+        ocultarCarga();
+    })
+
+    .catch(function() {
+        $("#world-cards").empty();
+        mostrarError("#world-swiper", "We couldn't load the holidays around the world.");
+        ocultarCarga();
+    });
+}
