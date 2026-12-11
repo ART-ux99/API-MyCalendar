@@ -31,7 +31,6 @@ function cargarPagina() {
 
         pintarCabecera();
         pintarMeses();
-        pintarFunFacts();
         ocultarCarga();
     })
     
@@ -48,7 +47,6 @@ function pintarCabecera() {
     $("#country-name").text(nombrePais);
     $("#country-flag").attr("src", bandera(codigoPais, 80));
     $("#year-label").text(year);
-    $("#facts-year").text(year);
 }
 
 function festivosFiltrados() {
@@ -240,99 +238,6 @@ $(".cal-next").on("click", function() {
         pintarCalendario();
     }
 });
-
-/* FUN FACTS CON LA API */
-function pintarFunFacts() {
-    var datos = [];
-
-    var nacionales = [];
-    for (var i = 0; i < festivos.length; i++) {
-        if (festivos[i].global) {
-            nacionales.push(festivos[i]);
-        }
-    }
-    var regionales = festivos.length - nacionales.length;
-
-    // Dato 1: cuántos festivos hay
-    var texto1 = "All of them are celebrated in the whole country.";
-    if (regionales > 0) {
-        texto1 = "Plus " + regionales + " more that are only celebrated in some regions.";
-    }
-    datos.push({
-        titulo: nombrePais + " has " + nacionales.length + " national holidays in " + year,
-        texto: texto1
-    });
-
-    // Dato 2: el próximo festivo (el primero al que le quedan 0 días o más)
-    var proximo = null;
-    for (var j = 0; j < nacionales.length; j++) {
-        if (diasQueFaltan(nacionales[j].date) >= 0) {
-            proximo = nacionales[j];
-            break; 
-        }
-    }
-
-    if (proximo !== null) {
-        datos.push({
-            titulo: "Next holiday: " + proximo.name + " (" + textoDiasQueFaltan(proximo.date).toLowerCase() + ")",
-            texto: fechaBonita(proximo.date) + ". Locally it's called \"" + proximo.localName + "\"."
-        });
-    } else {
-        datos.push({
-            titulo: "All the national holidays of " + year + " have passed",
-            texto: "Use the arrows in the calendar to look at next year."
-        });
-    }
-
-    // Dato 3: festivos que caen en fin de semana (0 = domingo, 6 = sábado)
-    var enFinde = [];
-    for (var k = 0; k < nacionales.length; k++) {
-        var diaSemana = convertirFecha(nacionales[k].date).getDay();
-        if (diaSemana === 0 || diaSemana === 6) {
-            enFinde.push(nacionales[k].name + " (" + fechaBonita(nacionales[k].date) + ")");
-        }
-    }
-
-    var texto3 = "Lucky year: every national holiday is on a weekday.";
-    if (enFinde.length > 0) {
-        texto3 = enFinde.join(", ") + ".";
-    }
-    datos.push({
-        titulo: enFinde.length + " national holidays fall on a weekend",
-        texto: texto3
-    });
-
-    pintarAcordeon(datos);
-}
-
-function pintarAcordeon(datos) {
-    $("#fun-facts .acordeon__item, #fun-facts .acordeon__item2").remove();
-
-    for (var i = 0; i < datos.length; i++) {
-        var clase = "acordeon__item";
-        if (i === 0) {
-            clase = "acordeon__item2";
-        }
-
-        $("#fun-facts").append(
-            '<div class="boton' + clase + '" data-aos="fade-up">' +
-                '<button type="button" class="acordeon__titulo">' +
-                    datos[i].titulo +
-                    '<span class="acordeon__icono">' +
-                        '<img src="media/iconos/iconooscuro.svg" alt="Icono">'  +
-                    '</span>' +
-                '</button>' +
-                '<div class="acordeon__contenido"><p>' + datos[i].texto + '</p></div>' +
-            '</div>'
-        );
-    }
-
-    // Primer acordeón abierto
-    $("#fun-facts .acordeon__item2 .acordeon__contenido").show();
-
-    feather.replace();
-    AOS.refresh();
-}
 
 // ACORDEÓN CON JQUERY
 $("#fun-facts").on("click", ".acordeon__titulo", function() {
