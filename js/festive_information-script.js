@@ -177,6 +177,7 @@ $("#country-list").on("click", "button", function() {
     cargarPagina();
 })
 
+//FESTIVE-INFORMATION
 var festivosMundo = [];
 var festivosPais = [];
 var nombrePaises = [];
@@ -254,3 +255,60 @@ function cargarMundo() {
         ocultarCarga();
     });
 }
+
+//LIBRERIA SWIPER
+function iniciarSwiper() {
+    new Swiper("#world-swiper", {
+        slidesPreview: 1,
+        spaceBetween: 20,
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true
+        },
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev"
+        },
+        breakpoints: {
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 }
+        }
+    });
+}
+
+function cargarPagina() {
+    $("#country-name").text(nombrePais);
+    $("#country-cards").html(PUNTOS_CARGA);
+
+    fetch(API + "/NextPublicHolidays/" + codigoPais)
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function (data) {
+        console.log(data);
+
+        festivosPais = [];
+        for (var i = 0; i < data.length && festivosPais.length < 8; i++) {
+            if (data[i].global) {
+                festivosPais.push(data[i]);
+            }
+        }
+
+        if (festivosPais.length === 0) {
+            $("#country-cards").html('<p class="empty-box">' + nombrePais + ' has no national holidays in the next 12 months.</p>')
+            return;
+        }
+
+        $("#country-cards").empty();
+        for (var j = 0; j < festivosPais.length; j++) {
+            $("#country-cards").append(tarjeta(festivosPais[j], "pais", j));
+        }
+    })
+    .catch (function() {
+        mostrarError("#country-cards", "We couldn't load the holidays for " + nombrePais + ".");
+    });
+}
+
+mostrarCarga();
+cargarMundo();
+cargarPagina();
