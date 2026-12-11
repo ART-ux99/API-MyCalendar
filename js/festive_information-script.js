@@ -106,3 +106,73 @@ $(".modal").on("click", function(event) {
     }
 });
 
+//BUSCADOR
+var listaPaises = [];
+
+$(".search-btn", "#change-country").on("click", function() {
+    abrirModal("#search-modal");
+    $("#country-search").val("");
+
+    if (listaPaises.length === 0) {
+        cargarPaises();
+    } else {
+        buscarPaises();
+    }
+});
+
+function cargarPaises() {
+    $("#country-list").html(PUNTOS_CARGA);
+
+    fetch(API + "/AvailableCountries")
+    .then(function(response) {
+        return response.json();
+    })
+
+    .then(function(data) {
+        console.log(data);
+        listaPaises = data;
+        buscarPaises();
+    })
+
+    .catch(function(){
+        $("#country-list").empty();
+        $("#search-message").text("We couldn't load the list of countries. Close the search and try again.");
+    });
+}
+
+$("#country-search").on("input", buscarPaises);
+
+function buscarPaises() {
+    var texto = $("#country-search").val().toLowerCase();
+    var encontrados = 0;
+
+    $("#country-list").empty();
+
+    for (var i = 0; i < listaPaises.length; i++) {
+        var pais = listaPaises[i];
+
+        if(pais.name.toLowerCase().includes(texto)) {
+            encontrados = encontrados + 1;
+            $("#country-list").append(
+                '<li><button type="button" data-codigo="' + pais.countryCode + '" data-nombre="' + pais.name + '">' +
+                    '<img src="' + bandera(pais.countryCode, 40) + '" alt="">' +
+                    pais.name +
+                '</button></li>'
+            );
+        }
+    }
+
+    if(encontrados === 0) {
+        $("#search-message").text("No country matches your search. Try another name.");
+    } else {
+        $("#search-message").text("");
+    }
+}
+
+$("#country-list").on("click", "button", function() {
+    codigoPais = $(this).data("codigo");
+    nombrePais = $(this).data("nombre");
+
+    cerrarModal("#search-modal");
+    cargarPagina();
+})
