@@ -735,6 +735,28 @@ footer a{
     font-family: var(--futura);
     font-size: 2rem;
 }
+/*error page*/
+.error-page{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: var(--azuloscuro);
+    padding: 3rem;
+}
+.error-page h1{
+  font-family: var(--baskerville);
+  font-size: 6rem;
+  color:var(--crema);
+  text-align: center;
+}
+.error-page p{
+  font-family: var(--baskerville);
+  color: var(--crema);
+  font-size: 2rem;
+  text-align: center;
+}
 /*media queries*/
 @media (min-width: 769px) {
     .menu {
@@ -752,6 +774,7 @@ footer a{
     .menu-btn {
         display: none;
     }
+
 }
 @media (min-width: 768px) {
     .menu {
@@ -768,12 +791,25 @@ footer a{
     .menu-btn {
         display: none;
     }
+
 }
+
+@media (max-width: 590px){
+    .error-page h1{
+      font-size: 2.5rem;
+    }
+    .error-page p{
+      font-size: 1rem;
+    }
+}
+
 @media (max-width: 476px) {
   .current-country p{
     font-size: 2rem;
   }
+  
 }
+
 
 @media (max-width: 460px) {
   .months {
