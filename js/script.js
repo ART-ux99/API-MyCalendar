@@ -1,4 +1,3 @@
-
 var API = "https://date.nager.at/api/v3";
 var MESES = ["January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"];
@@ -11,122 +10,172 @@ feather.replace();
 AOS.init({ duration: 700, once: true });
 
 /* HEADER PAÍS ELEGIDO */
-var codigoPais = localStorage.getItem("codigoPais");
-var nombrePais = localStorage.getItem("nombrePais");
+var codigoPais = "ES";
+var nombrePais = "Spain";
 
-if (codigoPais === null) {
-    codigoPais = "ES";
-    nombrePais = "Spain";
-}
-const botones = document.querySelectorAll('.acordeon-boton');
-
-botones.forEach(boton => {
-  boton.addEventListener('click', () => {
-    const abierto = boton.getAttribute('aria-expanded') === 'true';
-
-    // Cerrar todos los paneles
-    botones.forEach(b => {
-      b.setAttribute('aria-expanded', 'false');
-      b.nextElementSibling.style.maxHeight = null;
-    });
-
-    // Abrir el seleccionado (si estaba cerrado)
-    if (!abierto) {
-      boton.setAttribute('aria-expanded', 'true');
-      const panel = boton.nextElementSibling;
-      panel.style.maxHeight = panel.scrollHeight + 'px';
-    }
-  });
-});
-/* MODAL CALENDARIO */
-$("#months").on("click", ".month", function() {
-    mesAbierto = $(this).data("mes");
-    pintarCalendario();
-    abrirModal("#month-modal");
-});
-
-function fechaTexto(year, mes, dia) {
-    var textoMes = mes + 1;
-    if (textoMes < 10) {
-        textoMes = "0" + textoMes;
-    }
-    var textoDia = dia;
-    if (dia < 10) {
-        textoDia = "0" + dia;
-    }
-    return year + "-" + textoMes + "-" + textoDia;
+function convertirFecha(texto) {
+    var partes = texto.split("-");
+    return new Date(partes[0], partes[1] - 1, partes[2]);
 }
 
-function pintarCalendario() {
-    var lista = festivosFiltrados();
-    var delMes = festivosDelMes(lista, mesAbierto);
+function fechaBonita(texto) {
+    var fecha = convertirFecha(texto);
+    return DIAS_SEMANA[fecha.getDay()] + " " + fecha.getDate() + " " + MESES[fecha.getMonth()];
+}
 
-    // Guarda las fechas de los festivos y puentes
-    var fechasFestivos = [];
-    for (var i = 0; i < lista.length; i++) {
-        fechasFestivos.push(lista[i].date);
-    }
+function mesDe(texto) {
+    return convertirFecha(texto).getMonth();
+}
 
-    // Reune los días que son puente para poder pintarlos de azul clarito
-    var fechasPuentes = [];
-    for (var j = 0; j < puentes.length; j++) {
-        var diasPuente = puentes[j].bridgeDays || [];
-        for (var k = 0; k < diasPuente.length; k++) {
-            fechasPuentes.push(diasPuente[k]);
-        }
-    }
-
+function diasQueFaltan(texto) {
     var hoy = new Date();
-    var fechaHoy = fechaTexto(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
-
-    $("#month-title").text(MESES[mesAbierto] + " " + year);
-    $("#cal-grid").empty();
-
-    // Días de la semana
-    var letras = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
-    for (var l = 0; l < letras.length; l++) {
-        $("#cal-grid").append('<div class="cal-dow">' + letras[l] + '</div>');
-    }
-
-    // Casillas vacías si 1 empieza en otro día que no es lunes (0 = domingo)
-    var primerDia = new Date(year, mesAbierto, 1).getDay(); 
-    var huecos = primerDia - 1;
-    if (huecos < 0) {
-        huecos = 6; 
-    }
-    for (var h = 0; h < huecos; h++) {
-        $("#cal-grid").append('<div class="cal-day other-month"></div>');
-    }
-
-    // Días del mes
-    var diasDelMes = new Date(year, mesAbierto + 1, 0).getDate();
-
-    for (var dia = 1; dia <= diasDelMes; dia++) {
-        var fecha = fechaTexto(year, mesAbierto, dia);
-        var clase = "cal-day";
-
-        if (fecha === fechaHoy) {
-            clase = "cal-day today";
-        } else if (fechasFestivos.includes(fecha)) {
-            clase = "cal-day holiday";
-        } else if (fechasPuentes.includes(fecha)) {
-            clase = "cal-day bridge";
-        }
-
-        $("#cal-grid").append('<div class="' + clase + '">' + dia + '</div>');
-    }
+    hoy.setHours(0, 0, 0, 0); 
+    var unDia = 1000 * 60 * 60 * 24;
+    return Math.round((convertirFecha(texto) - hoy) / unDia);
 }
 
-$(".cal-prev").on("click", function() {
-    if (mesAbierto > 0) {
-        mesAbierto = mesAbierto - 1;
-        pintarCalendario();
+function textoDiasQueFaltan(texto) {
+    var dias = diasQueFaltan(texto);
+    if (dias === 0) {
+        return "Today!";
+    }
+    if (dias === 1) {
+        return "Tomorrow";
+    }
+    return dias + " days";
+}
+
+function semanaDelAnio(texto) {
+    var fecha = convertirFecha(texto);
+    var unoDeEnero = new Date(fecha.getFullYear(), 0, 1);
+    var dias = Math.round((fecha - unoDeEnero) / (1000 * 60 * 60 * 24));
+    return Math.floor(dias / 7) + 1;
+}
+
+// Sacamos las banderas de un CDN
+function bandera(codigo, ancho) {
+    return "https://flagcdn.com/w" + ancho + "/" + codigo.toLowerCase() + ".png";
+}
+
+/* PANTALLA DE CARGA Y ERRORES */
+var PUNTOS_CARGA = '<div class="dots dots-small"><span></span><span></span><span></span></div>';
+
+function mostrarCarga() {
+    $("#loader").fadeIn(150);
+}
+
+function ocultarCarga() {
+    $("#loader").fadeOut(300);
+}
+
+// Mensaje de error con un botón para volver a cargar la página
+function mostrarError(contenedor, mensaje) {
+    $(contenedor).html(
+        '<div class="error-box">' +
+            '<h3>Oops!</h3>' +
+            '<p>' + mensaje + '</p>' +
+            '<button type="button" class="btn btn-light btn-big boton-reintentar">Try again</button>' +
+        '</div>'
+    );
+}
+
+$(document).on("click", ".boton-reintentar", function() {
+    location.reload();
+});
+
+/* MENÚ CON JQUERY */
+$(".menu-btn").on("click", function() {
+    $(".menu").slideToggle();
+    $(this).toggleClass("abierto");
+});
+
+/* VENTANA MODAL */
+function abrirModal(modal) {
+    $(modal).fadeIn(200);
+    $("body").addClass("no-scroll");
+}
+
+function cerrarModal(modal) {
+    $(modal).fadeOut(200);
+    $("body").removeClass("no-scroll");
+}
+
+$(".modal-close").on("click", function() {
+    cerrarModal($(this).closest(".modal"));
+});
+
+// Para que se cierre al dar click en el fondo
+$(".modal").on("click", function(event) {
+    if (event.target === this) {
+        cerrarModal(this);
     }
 });
 
-$(".cal-next").on("click", function() {
-    if (mesAbierto < 11) {
-        mesAbierto = mesAbierto + 1;
-        pintarCalendario();
+/* BUSCADOR */
+var listaPaises = [];
+
+$(".search-btn, #change-country").on("click", function() {
+    abrirModal("#search-modal");
+    $("#country-search").val("");
+
+    if (listaPaises.length === 0) {
+        cargarPaises();
+    } else {
+        buscarPaises();
     }
+});
+
+function cargarPaises() {
+    $("#country-list").html(PUNTOS_CARGA);
+
+    fetch(API + "/AvailableCountries")
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(data) {
+        console.log(data);
+        listaPaises = data;
+        buscarPaises();
+    })
+    .catch(function() {
+        $("#country-list").empty();
+        $("#search-message").text("We couldn't load the list of countries. Close the search and try again.");
+    });
+}
+
+$("#country-search").on("input", buscarPaises);
+
+function buscarPaises() {
+    var texto = $("#country-search").val().toLowerCase();
+    var encontrados = 0;
+
+    $("#country-list").empty();
+
+    for (var i = 0; i < listaPaises.length; i++) {
+        var pais = listaPaises[i];
+
+        if (pais.name.toLowerCase().includes(texto)) {
+            encontrados = encontrados + 1;
+            $("#country-list").append(
+                '<li><button type="button" data-codigo="' + pais.countryCode + '" data-nombre="' + pais.name + '">' +
+                    '<img src="' + bandera(pais.countryCode, 40) + '" alt="">' +
+                    pais.name +
+                '</button></li>'
+            );
+        }
+    }
+
+    if (encontrados === 0) {
+        $("#search-message").text("No country matches your search. Try another name.");
+    } else {
+        $("#search-message").text("");
+    }
+}
+
+$("#country-list").on("click", "button", function() {
+    codigoPais = $(this).data("codigo");
+    nombrePais = $(this).data("nombre");
+
+    cerrarModal("#search-modal");
+    cargarPagina();
 });
