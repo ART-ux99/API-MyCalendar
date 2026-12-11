@@ -157,6 +157,7 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  align-items: center;
 }
 
 .menu-btn span { 
@@ -207,7 +208,6 @@ select:focus-visible {
 .search-btn {
   background: none;
   border: 0;
-  padding: 0.75rem 0 0;
   cursor: pointer;
   color: var(--tinta);
 }
@@ -324,7 +324,24 @@ footer a{
     font-size: 2rem;
 }
 /*media queries*/
-@media (max-width: 768px) {
+@media (min-width: 769px) {
+    .menu {
+        display: flex;
+        position: static;
+        box-shadow: none;
+        padding: 0;
+        gap: 1.5rem;
+        background: none;
+    }
+    .menu a {
+        border-bottom: none;
+        padding: 0.5rem 0;
+    }
+    .menu-btn {
+        display: none;
+    }
+}
+@media (min-width: 768px) {
     .menu {
         display: flex;
         position: static;
@@ -339,6 +356,11 @@ footer a{
     .menu-btn {
         display: none;
     }
+}
+@media (max-width: 476px) {
+  .current-country p{
+    font-size: 2rem;
+  }
 }
 
 @media (max-width: 460px) {
