@@ -312,3 +312,46 @@ function cargarPagina() {
 mostrarCarga();
 cargarMundo();
 cargarPagina();
+
+//VENTANA MODAL MÁS INFO
+$("main").on("click", ".see-more", function() {
+    var origen = $(this).data("origen");
+    var numero = $(this).data("numero");
+
+    var festivo;
+    if (origen === "mundo") {
+        festivo = festivosMundo[numero];
+    } else {
+        festivo = festivosPais[numero];
+    }
+
+    pintarDetalle(festivo);
+    abrirModal("#detail-modal");
+});
+
+function pintarDetalle(festivo) {
+    var donde = "The whole country"
+    if (festivo.global === false) {
+        donde = "Only in some regions"
+        if(festivo.counties !== null) {
+            donde = donde + "(" + festivo.counties.join(",") + ")"
+        }
+    }
+
+    var desde = "No record of when it started";
+    if (festivo.launchYear !== null) {
+        desde = "Since" + festivo.launchYear;
+    }
+
+    $("#detail-content").html(
+        '<img class="detail-flag" src="' + bandera(festivo.countryCode, 320) + '" alt="Flag of ' + festivo.countryCode +  '">' +
+        '<div>' +
+            '<h2 id="detail-title">' + festivo.name + '</h2>' +
+            '<p class="detail-local">' + festivo.localName + '</p>' +
+         '<dl class="facts">' + 
+             '<dt>Date</dt><dd>' + textoDiasQueFaltan(festivo.date) + '</dd>' + '<dt>Week of the year</dt><dd>' + semanaDelAnio(festivo.date) + '</dd>' + '<dt>Where</dt><dd>' + donde + '</dd>' + '<dt>Type</dt><dd>' + festivo.types.join(",") + '</dd>' +
+             '<dt>History</dt><dd>' + desde + '</dd>' + 
+            '</dl>' +
+        '</div>'
+    );
+}
