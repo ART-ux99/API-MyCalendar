@@ -286,6 +286,58 @@ select {
     background-position: right 1.25rem center;   
     background-size: 1.2rem;
 }
+/* ACORDEON */
+#fun-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.acordeon__titulo{
+    background-color: var(--azulclaro);
+    color: var(--tinta);
+    cursor: pointer;
+    padding: 1rem;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    border-radius: var(--radio);
+    font-family: var(--futura);
+    display: flex;
+    justify-content: space-between;
+}
+.acordeon__titulo p{
+      background-color: var(--azulclaro);
+    color: var(--tinta);
+    cursor: pointer;
+    padding: 1rem;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    border-radius: var(--radio);
+    font-family: var(--futura);
+}
+
+.acordeon__icono {
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+h2 .section-title{
+    font-size: 1.5rem;
+}
+.botonacordeon__item2 {
+  background: var(--azulclaro);
+  padding: 1rem;
+  border-radius: 0 0 12px 12px;
+}
+
+
 /* FOOTER */
 footer {
     background-color: var(--azuloscuro);

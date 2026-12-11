@@ -315,12 +315,11 @@ function pintarAcordeon(datos) {
         }
 
         $("#fun-facts").append(
-            '<div class="' + clase + '" data-aos="fade-up">' +
+            '<div class="boton' + clase + '" data-aos="fade-up">' +
                 '<button type="button" class="acordeon__titulo">' +
                     datos[i].titulo +
                     '<span class="acordeon__icono">' +
-                        '<i data-feather="plus-square" class="icono-cerrado"></i>' +
-                        '<i data-feather="minus-square" class="icono-abierto"></i>' +
+                        '<img src="media/iconos/iconooscuro.svg" alt="Icono">'  +
                     '</span>' +
                 '</button>' +
                 '<div class="acordeon__contenido"><p>' + datos[i].texto + '</p></div>' +
