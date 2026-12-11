@@ -287,11 +287,12 @@ select {
 }
 
 /* CALENDARIO */
+
 .months {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--azuloscuro);
-  margin: 0 -1rem;
+  margin: 0 1rem;
 }
 
 .month {
@@ -310,6 +311,56 @@ select {
   transition: background-color 0.2s, opacity 0.3s;
 }
 
+.month:nth-child(1n) { 
+  border-left: 1px solid var(--azuloscuro);
+}
+
+.month:hover { 
+  background: rgba(48, 185, 227, 0.15); 
+}
+
+.month-name {
+  writing-mode: vertical-rl;
+  font-size: 2.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.month-count {
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 1.7rem;
+  height: 1.7rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radio-pastilla);
+  background: var(--azulclaro);
+  color: var(--tinta);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.7rem;
+}
+
+.month-count.zero { 
+  background: transparent; 
+  color: var(--gris-texto); 
+}
+
+.month.is-current .month-name { 
+  text-decoration: underline; 
+  text-underline-offset: 0.5rem; 
+}
+
+.month.is-dimmed { 
+  opacity: 0.25; 
+}
+
+.filter-note { 
+  text-align: center; 
+  color: var(--azuloscuro); 
+  margin: 0.9rem 0 0; 
+}
 /* ACORDEON */
 .acordeon {
     display: flex;
@@ -453,6 +504,10 @@ footer a{
 }
 
 @media (max-width: 460px) {
+  .months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
   .footer-links {
     display: flex;
     justify-content: center;
