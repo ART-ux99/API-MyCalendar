@@ -1,0 +1,108 @@
+var API = "https://date.nager.at/api/v3";
+var MESES = ["January", "February", "March", "April", "May", "July", "August", "September", "October", "November", "December"];
+var MESES_CORTOS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEPT", "OCT", "NOV", "DEC"];
+var DIAS_SEMANA = ["Sunday", "Monday", "Tueday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+//LIBRERIAS
+feather.replace()
+AOS.init({ duration: 700, once: true});
+
+//HEADER
+var codigoPais = "ES";
+var nombrePais = "Spain";
+
+function convertirFecha(texto) {
+    var partes = texto.split("-");
+    return new Date(partes[0], partes[1] - 1, partes[2]);
+}
+
+function fechaBonita(texto) {
+    var fecha = convertirFecha(texto);
+    return DIAS_SEMANA[fecha.getDay()] + " " + fecha.getDate() + " " + MESES[fecha.getMonth()];
+}
+
+function mesDe(texto) {
+    return convertirFecha(texto).getMonth();
+}
+
+function diasQueFaltan(texto) {
+    var hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    var unDia = 1000 * 60 * 60 * 24;
+    return Math.round((convertirFecha(texto) - hoy) / unDia);
+}
+
+function textoDiasQueFaltan(texto) {
+    var dias = diasQueFaltan(texto);
+    if (dias === 0) {
+        return "Today!";
+    }
+    if (dias === 1) {
+        return "Tomorrow";
+    }
+    return dias + "days";
+}
+
+function semanaDelAnio(texto) {
+    var fecha = convertirFecha(texto);
+    var unoDeEnero = new Date (fecha.getFullYear(), 0, 1);
+    var dias = Math.round((fecha - unoDeEnero) / (1000 * 60 * 60 * 24));
+    return Math.floor(dias / 7) + 1;
+}
+
+function bandera (codigo, ancho) {
+    return "https://flagcdn.com/w" + ancho + "/" + codigo.
+    toLowerCase() + ".png";
+}
+
+//PANTALLA DE CARGA Y ERRORES
+var PUNTOS_CARGA = '<div class="dots dots-small"><span></span><span></span><span></span></div>';
+
+function mostrarCarga() {
+    $("#loader").fadeIn(150);
+}
+
+function ocultarCarga() {
+    $("#loader").fadeOut(300);
+}
+
+function mostrarError(contenedor, mensaje) {
+    $(contenedor).html(
+        '<div class="error-box">' +
+            '<h3>Oops!</h3>' +
+            '<p>' + mensaje + '</p>' +
+            '<button type="button" class="btn btn-light btn-big boton-reintentar">Try again</button>' +
+        '</div>'
+    );
+}
+
+$(document).on("click", ".boton-reintentar", function() {
+    location.reload();
+});
+
+$(".menu-btn").on("click", function() {
+    $(".menu").slideToggle();
+    $(this).toggleClass("abierto");
+});
+
+//VENTANA MODAL
+function abrirModal(modal) {
+    $(modal).fadeIn(200);
+    $("body").addClass("no-scroll");
+}
+
+function cerrarModal(modal) {
+    $(modal).fadeOut(200);
+    $("body").removeClass("no-scroll");
+}
+
+$(".modal-close").on("click", function() {
+    cerrarModal($(this).closest(".modal"));
+})
+
+$(".modal").on("click", function(event) {
+    if (event.target === this) {
+        cerrarModal(this);
+    }
+});
+
