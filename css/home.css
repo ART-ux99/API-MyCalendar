@@ -757,6 +757,19 @@ footer a{
   font-size: 2rem;
   text-align: center;
 }
+.go_tohome{
+    background-color: var(--crema);
+    font-size: clamp(1rem, 2.2vw + 0.3rem, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 0.5rem 2rem;
+    border-radius: var(--radio);
+    border: none;
+}
+.go_tohome p{
+  font-family: var(--futura);
+  color: var(--azuloscuro);
+}
 /*media queries*/
 @media (min-width: 769px) {
     .menu {
