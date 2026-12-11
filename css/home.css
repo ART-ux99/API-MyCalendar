@@ -61,7 +61,6 @@ main {
   display: flex; 
   flex-direction: column; 
   gap: 3.5rem; 
-  padding: 2rem 1rem 4.5rem; 
 }
 
 .section-title {
@@ -127,7 +126,7 @@ select:focus-visible {
   display: block; 
 }
 
-/* HEADER Y MENÃš */
+/* HEADER Y MENU */
 .cabecera {
   position: sticky;
   top: 0;
@@ -286,6 +285,31 @@ select {
     background-position: right 1.25rem center;   
     background-size: 1.2rem;
 }
+
+/* CALENDARIO */
+.months {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid var(--azuloscuro);
+  margin: 0 -1rem;
+}
+
+.month {
+  position: relative;
+  min-height: 13.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--azuloscuro);
+  border-right: 1px solid var(--azuloscuro);
+  color: var(--azuloscuro);
+  cursor: pointer;
+  font-family: var(--futura);
+  transition: background-color 0.2s, opacity 0.3s;
+}
+
 /* ACORDEON */
 .acordeon {
     display: flex;
@@ -330,6 +354,25 @@ select {
     width: clamp(2rem, 6vw, 2.75rem);
     height: auto;
     flex-shrink: 0;
+}
+
+/* Contenido oculto por defecto: jQuery lo despliega */
+.acordeon__contenido {
+    display: none;
+    padding: 0 1.5rem 1.5rem;         
+    font-family: var(--futura);
+    font-size: clamp(1rem, 2.2vw + 0.3rem, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--crema);
+}
+
+.acordeon__contenido p + p {
+    margin-top: 0.6rem;
+}
+
+.acordeon__contenido strong {
+    color: var(--crema);
 }
 
 /* FOOTER */
