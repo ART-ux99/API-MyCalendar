@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MyCalendar · Public holidays around the world</title>
+    <link rel="icon" type="image/x-icon" href="/media/iconos/iconooscuro.svg">
   <meta name="description" content="Explore the public holidays of any country, month by month.">
   <!-- TIPOGRAFIAS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,10 +55,10 @@
     <section class="filters" id="filters" data-aos="fade-up">
       <h2 class="section-title">Filter by:</h2>
       <div class="season-buttons" role="group" aria-label="Filter by season">
-        <button class="pill" type="button" data-season="winter" aria-pressed="false">winter</button>
-        <button class="pill" type="button" data-season="spring" aria-pressed="false">spring</button>
-        <button class="pill" type="button" data-season="summer" aria-pressed="false">summer</button>
-        <button class="pill" type="button" data-season="fall" aria-pressed="false">fall</button>
+        <button class="pill" type="button" data-season="winter">winter</button>
+        <button class="pill" type="button" data-season="spring">spring</button>
+        <button class="pill" type="button" data-season="summer">summer</button>
+        <button class="pill" type="button" data-season="fall">fall</button>
       </div>
       <label class="region-select">
         <select id="region-filter">
@@ -108,7 +109,7 @@
             <!-- Esta tarjeta aparece abierta, como en el Figma -->
             <div class="acordeon__item2">
                 <button type="button" class="acordeon__titulo">
-                    The United States turns 250 on July 4<img src="media/iconos/iconooscuro.svg" alt="icono">
+                    The United States turns 250 on July 4<img src="media/iconos/iconoclaro.svg" alt="icono">
                 </button>
                 <div class="acordeon__contenido" style="display: block;">
                     <p>The Declaration of Independence was adopted in 1776, so 2026 is the semiquincentennial. July 4 falls on a Saturday this year.</p>
@@ -116,6 +117,7 @@
             </div>
 
         </section>
+  </main>
 
   <!-- MODAL CALENDARIO -->
   <div class="modal" id="month-modal" role="dialog" aria-modal="true" aria-labelledby="month-title">

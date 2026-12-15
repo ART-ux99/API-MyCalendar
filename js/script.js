@@ -65,7 +65,9 @@ function mostrarCarga() {
 }
 
 function ocultarCarga() {
-    $("#loader").fadeOut(300);
+    setTimeout(function(){
+            $("#loader").fadeOut(300);
+    }, 1500);
 }
 
 // Mensaje de error con un botón para volver a cargar la página

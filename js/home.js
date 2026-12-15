@@ -120,9 +120,9 @@ $(".pill").on("click", function() {
         estacion = elegida;
     }
 
-    $(".pill").attr("aria-pressed", "false");
+    $(".pill").removeClass("active");
     if (estacion !== "") {
-        $(this).attr("aria-pressed", "true");
+        $(this).addClass("active");
     }
 
     filtrarEstacion();
@@ -130,13 +130,17 @@ $(".pill").on("click", function() {
 
 // Los meses que no son de la estación elegida son desactivados
 function filtrarEstacion() {
-    $(".month").each(function() {
+$(".month").each(function() {
         var mes = $(this).data("mes");
 
-        if (estacion === "" || ESTACIONES[estacion].includes(mes)) {
-            $(this).removeClass("is-dimmed");
-        } else {
-            $(this).addClass("is-dimmed");
+        $(this).removeClass("is-dimmed is-active");
+
+        if (estacion !== "") {
+            if (ESTACIONES[estacion].includes(mes)) {
+                $(this).addClass("is-active");
+            } else {
+                $(this).addClass("is-dimmed");
+            }
         }
     });
 }
@@ -247,10 +251,12 @@ $("#fun-facts").on("click", ".acordeon__titulo", function() {
     var abierta = $("#fun-facts .acordeon__item2");
     abierta.find(".acordeon__contenido").slideUp();
     abierta.removeClass("acordeon__item2").addClass("acordeon__item");
+    abierta.find("img").attr("src", "media/iconos/iconooscuro.svg");
 
 
     if (estabaAbierta === false) {
         tarjeta.removeClass("acordeon__item").addClass("acordeon__item2");
         tarjeta.find(".acordeon__contenido").slideDown();
+        tarjeta.find("img").attr("src", "media/iconos/iconoclaro.svg");
     }
 });

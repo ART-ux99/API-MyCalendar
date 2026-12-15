@@ -61,6 +61,7 @@ main {
   display: flex; 
   flex-direction: column; 
   gap: 3.5rem; 
+  padding: 2rem 1rem 4.5rem;
 }
 
 .section-title {
@@ -124,6 +125,52 @@ select:focus-visible {
   width: 26px; 
   height: 26px; 
   display: block; 
+}
+/* LOADER */
+.loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--crema);
+}
+
+.loader .dots { 
+  position: absolute; 
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+}
+
+.dots { display: flex; gap: 2.25rem; }
+.dots span {
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: var(--azulclaro);
+  animation: bounce 1s infinite ease-in-out;
+}
+.dots span:nth-child(2) { 
+  animation-delay: 0.15s; 
+}
+
+.dots span:nth-child(3) { 
+  animation-delay: 0.3s; 
+}
+
+.dots-small { 
+  justify-content: 
+  center; gap: 0.9rem; 
+  padding: 1rem; 
+}
+.dots-small span { 
+  width: 0.9rem; 
+  height: 0.9rem; 
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.6; }
+  40% { transform: translateY(-0.875rem); opacity: 1; }
 }
 
 /* HEADER Y MENU */
@@ -218,6 +265,7 @@ select:focus-visible {
     justify-content: center;
     flex-direction: column;
     gap: 2rem;
+    padding: 30px;
 }
 .current-country p{
     font-family: var(--baskerville);
@@ -230,6 +278,9 @@ select:focus-visible {
     justify-content: center;
     flex-direction: column;
     gap: 2rem;
+}
+.country-flag{
+  border-radius: 0.25rem;
 }
 .country-title{
     display: flex;
@@ -255,6 +306,11 @@ select:focus-visible {
     border-radius: var(--radio);
     border: none;
 }
+.pill.active{
+  background: var(--azulclaro);
+  border-color: var(--tinta);
+}
+
 .region-select{
     display: flex;
     align-items: center;
@@ -354,6 +410,16 @@ select {
 
 .month.is-dimmed { 
   opacity: 0.25; 
+}
+
+.month.is-active{
+  background: var(--azuloscuro);
+  color: var(--crema);
+  border-color: var(--crema);
+}
+
+.month.is-active .month-count{
+  color: var(--crema);
 }
 
 .filter-note { 
@@ -497,7 +563,9 @@ select {
     gap: 1rem;
     max-width: var(--ancho-max);
     margin: 0 auto;
-    padding: 1rem;
+    padding: 3rem;
+    width: 100%;
+    margin-bottom: 3rem;
 }
 
 .acordeon__item {
