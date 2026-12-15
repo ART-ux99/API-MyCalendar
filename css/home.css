@@ -882,11 +882,18 @@ footer a{
     .error-page p{
       font-size: 1rem;
     }
+      .months {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 @media (max-width: 476px) {
   .current-country p{
     font-size: 2rem;
+  }
+  .filters{
+    padding: 0 3rem;
   }
   
 }
