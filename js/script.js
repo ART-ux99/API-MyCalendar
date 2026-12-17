@@ -93,7 +93,7 @@ $(".menu-btn").on("click", function() {
 
 /* VENTANA MODAL */
 function abrirModal(modal) {
-    $(modal).fadeIn(200);
+    $(modal).css("display", "flex").hide().fadeIn(200);
     $("body").addClass("no-scroll");
 }
 

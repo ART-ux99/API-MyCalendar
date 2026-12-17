@@ -58,9 +58,10 @@ h1, h2, h3 {
 }
 
 main {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem 1rem 4.5rem;
+    display: flex; 
+    flex-direction: column; 
+    gap: 3.5rem; 
+    padding: 2rem 1rem 4.5rem;
 }
 
 .section-title {
@@ -473,6 +474,7 @@ footer a {
 .modal-box {
     position: relative;
     max-width: 720px;
+    width: 100%;
     margin: auto;
     background: var(--crema);
     border-radius: 1.5rem;
