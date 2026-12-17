@@ -731,6 +731,19 @@ select {
   background: var(--tinta); 
   color: var(--blanco); 
 }
+/*ERROR*/
+.error-box {
+    border-radius: 1.25rem;
+    padding: 2.5rem 1.25rem;
+    grid-column: 1 / -1;
+}
+
+.empty-box {
+    text-align: center;
+    color:  var(--azuloscuro);
+    font-size: 1.1rem;
+    grid-column: 1 / -1;
+}
 
 /* FOOTER */
 footer {
