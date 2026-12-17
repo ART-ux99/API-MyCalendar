@@ -38,7 +38,7 @@
 
   <main>
     <!-- HEADER PAÍS ELEGIDO -->
-    <section class="current-country" data-aos="fade-up">
+    <section class="current-country" data-aos="fade-up" data-aos-delay="1500">
       <h2>Showing holidays for</h2>
       <div class="country-select">
       <h1 class="country-title">
@@ -51,9 +51,9 @@
     </section>
 
     <!-- FILTROS -->
-    <section class="filters" id="filters" data-aos="fade-up">
+    <section class="filters" id="filters" data-aos="fade-up" data-aos-delay="1500">
       <h2 class="section-title">Filter by:</h2>
-      <div class="season-buttons" role="group" aria-label="Filter by season">
+      <div class="season-buttons" role="group">
         <button class="pill" type="button" data-season="winter">winter</button>
         <button class="pill" type="button" data-season="spring">spring</button>
         <button class="pill" type="button" data-season="summer">summer</button>
@@ -71,13 +71,13 @@
 
     <!-- ESTRUCTURA CALENDARIO -->
     <section class="calendar-section" id="calendario">
-      <h2 class="section-title" data-aos="fade-up">Calendar</h2>
+      <h2 class="section-title" data-aos="fade-up" data-aos-delay="1500">Calendar</h2>
       <div class="months" id="months"></div>
     </section>
 
     <!-- MENÚ ACORDEÓN -->
         <section class="acordeon" id="fun-facts">
-      <h2 class="section-title" data-aos="fade-up">Fun facts</h2>
+      <h2 class="section-title" data-aos="fade-up" data-aos-delay="1500">Fun facts</h2>
             <div class="acordeon__item">
                 <button type="button" class="acordeon__titulo">
                     2026 starts and ends on a Thursday<img src="media/iconos/iconooscuro.svg" alt="icono">
@@ -121,7 +121,7 @@
   <!-- MODAL CALENDARIO -->
   <div class="modal" id="month-modal" role="dialog" aria-modal="true" aria-labelledby="month-title">
     <div class="modal-box modal-calendar">
-      <button class="modal-close" type="button" aria-label="Close"><i data-feather="x"></i></button>
+      <button class="modal-close" type="button"><i data-feather="x"></i></button>
       <ul class="legend">
         <li><span class="dot dot-holiday"></span>Holiday</li>
         <li><span class="dot dot-bridge"></span>Long weekend</li>
@@ -131,8 +131,8 @@
         <div class="cal-head">
           <h3 id="month-title">Month</h3>
           <div class="cal-arrows">
-            <button type="button" class="cal-prev" aria-label="Previous month"><i data-feather="chevron-left"></i></button>
-            <button type="button" class="cal-next" aria-label="Next month"><i data-feather="chevron-right"></i></button>
+            <button type="button" class="cal-prev"><i data-feather="chevron-left"></i></button>
+            <button type="button" class="cal-next"><i data-feather="chevron-right"></i></button>
           </div>
         </div>
         <div class="cal-grid" id="cal-grid"></div>
@@ -141,8 +141,8 @@
   </div>
 
   <!-- MODAL BUSCADOR -->
-  <div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search for a country">
-    <button class="modal-close" type="button" aria-label="Close"><i data-feather="x"></i></button>
+  <div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" type="button"><i data-feather="x"></i></button>
     <div class="search-inner">
       <label class="search-box">
         <i data-feather="search"></i>
