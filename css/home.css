@@ -815,9 +815,10 @@ footer a{
     border-radius: var(--radio);
     border: none;
 }
-.go_tohome p{
+.go_tohome a{
   font-family: var(--futura);
   color: var(--azuloscuro);
+  text-decoration: none;
 }
 /*media queries*/
 @media (min-width: 768px) {
