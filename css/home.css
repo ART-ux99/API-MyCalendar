@@ -735,9 +735,28 @@ select {
 }
 /*ERROR*/
 .error-box {
+    background: var(--azuloscuro);
+    color: var(--crema);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: var(--baskerville);
     border-radius: 1.25rem;
     padding: 2.5rem 1.25rem;
     grid-column: 1 / -1;
+}
+
+.error-box h3 {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.error-box p {
+    margin: 0;
+    font-size: 1.2rem;
+    max-width: 34ch;
 }
 
 .empty-box {
@@ -823,7 +842,7 @@ footer a{
 /*media queries*/
 @media (min-width: 768px) {
     .menu {
-        display: flex;
+        display: flex !important;
         position: static;
         box-shadow: none;
         padding: 0;
