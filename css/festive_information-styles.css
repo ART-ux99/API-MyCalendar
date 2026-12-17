@@ -60,7 +60,7 @@ h1, h2, h3 {
 main {
     display: flex;
     flex-direction: column;
-    gap: 3.5rem;
+    gap: 2rem 1rem 4.5rem;
 }
 
 .section-title {
@@ -154,6 +154,7 @@ select:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    align-items: center;
 }
 
 .menu-btn span {
@@ -197,7 +198,7 @@ select:focus-visible {
     border-bottom: 1px solid rgba(17, 17, 17, 0.15);
 }
 
-.menu a :hover {
+.menu a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -205,7 +206,6 @@ select:focus-visible {
 .search-btn {
     background: none;
     border: 0;
-    padding: 0.75rem 0 0;
     cursor: pointer;
     color: var(--tinta);
 }
@@ -334,16 +334,16 @@ footer p {
 }
 
 .footer-links {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
 }
 
 footer a {
     color: var(--crema);
     text-decoration: none;
     font-family: var(--futura);
-    font-size: 1.2rem;
+    font-size: 2rem;
 }
 
 /* FESTIVE INFORMATION */
@@ -438,13 +438,13 @@ footer a {
     height: 2.5rem;
 }
 
-.world-swiper .swiper-button-prev::after
+.world-swiper .swiper-button-prev::after,
 .world-swiper .swiper-button-next::after {
     display: none;
 }
 
 .world-swiper .swiper-button-prev .feather,
-.world-swiper .swiper-button-prev .feather {
+.world-swiper .swiper-button-next .feather {
     width: 34px;
     height: 34px;
 }
@@ -551,7 +551,12 @@ footer a {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50% -50%);
+    transform: translate(-50%, -50%);
+}
+
+.dots {
+    display: flex;
+    gap: 2.25rem;
 }
 
 .dots span {
@@ -576,7 +581,7 @@ footer a {
     padding: 1rem;
 }
 
-.dots-samll span {
+.dots-small span {
     width: 14px;
     height: 14px;
 }
@@ -653,38 +658,110 @@ footer a {
 
 /* MEDIA QUERIES */
 
+/* DESKTOP */
+@media (min-width: 1024px) {
+    body {
+        font-size: 1.2rem;
+    }
+
+    .cards-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .holiday-card {
+        grid-template-columns: 5.7rem 1fr;
+    }
+
+    .holiday-card .flag {
+        width: 5.7rem;
+    }
+
+    .holiday-card .btn {
+        grid-column: 1 / -1;
+    }
+
+    .world-swiper {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+}
+
+/* TABLET */
 @media (min-width: 768px) {
-  .cabecera {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 1rem;
+  .menu {
+    display: flex !important;
+    position: static;
+    box-shadow: none;
+    padding: 0;
+    gap: 1.5rem;
+    background: none;
   }
 
-  .cabecera__barra {
-    padding: 0;
+  .menu a {
+    border-bottom: none;
+    padding: 0.5rem 0;
   }
 
   .menu-btn {
     display: none;
   }
 
-  .menu {
-    display: flex !important;
-    position: static;
+  main {
+   padding: 3rem 2rem 6rem;
+   gap: 4.5rem;
+  }
+
+  .section-title {
+   font-size: 2.8rem;
+  }
+
+  .page-title{
+    font-size: 3.8rem;
+  }
+
+  .holiday-card {
+    grid-template-columns: 6.7rem 1fr auto;
+    padding: 1,9rem 1.7rem;
     align-items: center;
-    gap: 1.5rem;
-    padding: 0;
-    background: none;
-    box-shadow: none;
   }
 
-  .menu a {
-    padding: 0;
-    border-bottom: 0;
+  .holiday-card .flag {
+    width: 6.9rem;
   }
 
-  .search-btn {
-    padding: 0;
+  .holiday-card .btn {
+    grid-column: auto;
+    align-self: end;
   }
+
+  .world-swiper .holiday-card {
+    grid-template-columns: 4rem 1fr;
+    align-items: start;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .world-swiper .holiday-card .flag {
+    width: 4rem;
+  }
+
+  .world-swiper .holiday-card .btn {
+    grid-column: 1 / -1;
+  }
+
+  .modal-box {
+    padding: 2.2rem 2rem;
+  }
+
+  .detail-content {
+    grid-template-columns: 11rem 1fr;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.9rem;
+    }
 }
