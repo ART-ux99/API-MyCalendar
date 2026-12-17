@@ -349,13 +349,15 @@ select {
   grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--azuloscuro);
   margin: 0 1rem;
+  border-left: 1px solid var(--azuloscuro);
 }
 
 .month {
   position: relative;
   min-height: 13.75rem;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  padding-bottom: 1.5rem;
   justify-content: center;
   background: transparent;
   border: 0;
@@ -365,10 +367,6 @@ select {
   cursor: pointer;
   font-family: var(--futura);
   transition: background-color 0.2s, opacity 0.3s;
-}
-
-.month:nth-child(1n) { 
-  border-left: 1px solid var(--azuloscuro);
 }
 
 .month:hover { 
@@ -390,8 +388,6 @@ select {
   min-width: 1.7rem;
   height: 1.7rem;
   padding: 0 0.4rem;
-  border-radius: var(--radio-pastilla);
-  background: var(--azulclaro);
   color: var(--tinta);
   font-size: 0.85rem;
   font-weight: 600;
@@ -736,36 +732,6 @@ select {
   color: var(--blanco); 
 }
 
-.month-holidays { 
-  list-style: none; 
-  margin: 1.2rem 0 0; 
-  padding: 0; 
-  display: flex; 
-  flex-direction: column; 
-  gap: 0.5rem; 
-}
-
-.month-holidays li { 
-  background: var(--blanco); 
-  border-left: 0.4rem solid var(--azuloscuro); 
-  border-radius: 0.5rem; 
-  padding: 0.5rem 0.75rem; 
-}
-
-.month-holidays li.empty { 
-  border-left-color: var(--gris-texto); 
-  color: var(--azuloscuro); 
-}
-
-.month-holidays b { 
-  display: block; 
-}
-
-.month-holidays span { 
-  font-size: 0.9rem; 
-  color: var(--azuloscuro); 
-}
-
 /* FOOTER */
 footer {
     background-color: var(--azuloscuro);
@@ -839,7 +805,7 @@ footer a{
   color: var(--azuloscuro);
 }
 /*media queries*/
-@media (min-width: 769px) {
+@media (min-width: 768px) {
     .menu {
         display: flex;
         position: static;
@@ -855,24 +821,6 @@ footer a{
     .menu-btn {
         display: none;
     }
-
-}
-@media (min-width: 768px) {
-    .menu {
-        display: flex;
-        position: static;
-        box-shadow: none;
-        padding: 0;
-        gap: 1.5rem;
-    }
-    .menu a {
-        border-bottom: none;
-        padding: 0.5rem 0;
-    }
-    .menu-btn {
-        display: none;
-    }
-
 }
 
 @media (max-width: 590px){
