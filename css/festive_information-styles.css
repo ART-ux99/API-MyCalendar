@@ -593,8 +593,7 @@ footer a {
     40% { transform: translateY(-14px); opacity: 1;}
 }
 
-.error-box,
-.error-screen {
+.error-box {
     background: var(--azuloscuro);
     color: var(--crema);
     text-align: center;
@@ -603,9 +602,6 @@ footer a {
     align-items: center;
     gap: 0.9rem;
     font-family: var(--baskerville);
-}
-
-.error-box {
     border-radius: 1.25rem;
     padding: 2.5rem 1.25rem;
     grid-column: 1 / -1;
@@ -622,35 +618,6 @@ footer a {
     max-width: 34ch;
 }
 
-.page-404 {
-    background: var(--azuloscuro);
-}
-
-.error-screen {
-    min-height: 100vh;
-    justify-content: center;
-    padding: 1.5rem 1rem;
-}
-
-.error-code {
-    margin: 0;
-    font-size: 4rem;
-    font-weight: 600;
-    line-height: 1;
-}
-
-.error-screen h1 {
-    font-size: 3rem;
-    font-weight: 600;
-}
-
-.error-screen p {
-    margin: 0;
-    font-size: 1.4rem;
-    font-weight: 600;
-    max-width: 30ch;
-}
-
 .empty-box {
     text-align: center;
     color:  var(--azuloscuro);
@@ -660,35 +627,6 @@ footer a {
 
 /* MEDIA QUERIES */
 
-/* DESKTOP */
-@media (min-width: 1024px) {
-    body {
-        font-size: 1.2rem;
-    }
-
-    .cards-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .holiday-card {
-        grid-template-columns: 5.7rem 1fr;
-    }
-
-    .holiday-card .flag {
-        width: 5.7rem;
-    }
-
-    .holiday-card .btn {
-        grid-column: 1 / -1;
-    }
-
-    .world-swiper {
-        max-width: 1200px;
-        margin: 0 auto;
-        width: 100%;
-    }
-
-}
 
 /* TABLET */
 @media (min-width: 768px) {
@@ -725,12 +663,12 @@ footer a {
 
   .holiday-card {
     grid-template-columns: 6.7rem 1fr auto;
-    padding: 1,9rem 1.7rem;
+    padding: 1.9rem 1.7rem;
     align-items: center;
   }
 
   .holiday-card .flag {
-    width: 6.9rem;
+    width: 6.7rem;
   }
 
   .holiday-card .btn {
@@ -761,9 +699,48 @@ footer a {
   }
 }
 
+/* DESKTOP */
+@media (min-width: 1024px) {
+    body {
+        font-size: 1.2rem;
+    }
+
+    .cards-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .holiday-card {
+        grid-template-columns: 5.7rem 1fr;
+    }
+
+    .holiday-card .flag {
+        width: 5.7rem;
+    }
+
+    .holiday-card .btn {
+        grid-column: 1 / -1;
+    }
+
+    .world-swiper {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+}
+
 /* MOBILE */
 @media (max-width: 480px) {
     .section-title {
         font-size: 1.9rem;
     }
+}
+
+@media (max-width: 460px) {
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-direction: column;
+  }
 }

@@ -156,7 +156,7 @@ function pintarDetalle(festivo) {
     if (festivo.global === false) {
         donde = "Only in some regions"
         if(festivo.counties !== null) {
-            donde = donde + "( " + festivo.counties.join(", ") + ")"
+            donde = donde + " (" + festivo.counties.join(",") + ")"
         }
     }
 
@@ -171,7 +171,7 @@ function pintarDetalle(festivo) {
             '<h2 id="detail-title">' + festivo.name + '</h2>' +
             '<p class="detail-local">' + festivo.localName + '</p>' +
          '<dl class="facts">' + 
-             '<dt>Date</dt><dd>' + fechaBonita(festivo.date) + '</dd>' + '<dt>Days until it</dt><dd>' + textoDiasQueFaltan(festivo.date) + '</dd>' + '<dt>Week of the year</dt><dd>' + semanaDelAnio(festivo.date) + '</dd>' + '<dt>Where</dt><dd>' + donde + '</dd>' + '<dt>Type</dt><dd>' + festivo.types.join(",") + '</dd>' +
+             '<dt>Date</dt><dd>' + fechaBonita(festivo.date) + '</dd>' + '<dt>Days until it</dt><dd>' + textoDiasQueFaltan(festivo.date) + '</dd>' + '<dt>Week of the year</dt><dd>' + semanaDelAnio(festivo.date) + '</dd>' + '<dt>Where</dt><dd>' + donde + '</dd>' + '<dt>Type</dt><dd>' + festivo.types.join(", ") + '</dd>' +
              '<dt>History</dt><dd>' + desde + '</dd>' + 
             '</dl>' +
         '</div>'

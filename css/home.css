@@ -325,7 +325,7 @@ select:focus-visible {
     font-size: clamp(1rem, 2.2vw + 0.3rem, 1.25rem);
     font-weight: 400;
     line-height: 1.5;
-    padding: 0.5rem 2rem;
+    padding: 0.5rem 3.5rem 0.5rem 2rem;
     border-radius: var(--radio);
     border: none;
 }
